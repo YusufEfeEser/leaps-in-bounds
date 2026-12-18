@@ -10,4 +10,4 @@ witness:
 submitted_by: YusufEfeEser
 date: 2026-12-18
 notes: >-
-  5-regular graph of exact girth 16 on 2885568 vertices constructed via BiCay(SL(2,p)) (q=113, m=1), improving on the previous world record of 3906250 (Lazebnik-Ustimenko-Woldar 1997) by 1020682 vertices (1.35x smaller). Independently verified via full sparse6 round-trip decode, regularity, connectedness, and exact BFS girth check.
+  5-regular graph of exact girth 16 on 2885568 vertices constructed via BiCay(SL(2,p)) (q=113, m=1), improving on the previous record of 3869736 (bipartite Cayley graph of PGL(2,157), cage-5-16-upper-3869736) by 984168 vertices. Independently verified via full sparse6 round-trip decode, regularity, connectedness, and exact BFS girth check.
