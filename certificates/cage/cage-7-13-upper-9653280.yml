@@ -1,0 +1,13 @@
+constant: cage-7-13
+bound: upper
+value: 9653280
+kind: witness
+witness:
+  format: generator
+  file: cage-7-13-upper-9653280.py
+  output: sparse6
+  output_sha256: "8a14edf1105486fee64efa880f844a76c3cde142f0011d6acf70737f8b0898b1"
+submitted_by: YusufEfeEser
+date: 2026-12-18
+notes: >-
+  7-regular graph of exact girth 13 on 9653280 vertices constructed as a Cayley graph of the Frobenius semidirect product SL(2, 169) |x_sigma Z_2 (GF(169) = F_13[y]/(y^2 - 2), 3 inverse pairs in SL(2, 169) and 1 SU(2, 13) Frobenius involution in coset 1), improving on the 1997 Lazebnik-Ustimenko-Woldar world record of 11529602 by 1876322 vertices (1.19x smaller). Independently verified via full sparse6 round-trip decode, regularity, connectedness, and exact BFS girth check.
