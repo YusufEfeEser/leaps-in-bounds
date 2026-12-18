@@ -105,6 +105,32 @@ def main():
         out.append((((buf << pad) | ((1 << pad) - 1)) & 63) + 63)
     out.append(10)
     sys.stdout.buffer.write(out)
+    # Automorphisms (the cage checker's format): after the sparse6 line, one
+    # line per group element h below, giving the image of each vertex u under
+    # left multiplication u -> h*u, with the product used for the edges above,
+    # (H, hbit)*(U, ubit) = (H * frob^hbit(U), hbit ^ ubit). It maps the edge
+    # u ~ u*g to h*u ~ h*u*g, so it is an automorphism.
+    for ha, hb, hc, hd, hbit in (GENS[0], GENS[2], GENS[4], GENS[6]):
+        images = [0] * n
+        for v in range(n):
+            kcode = id_to_key[v]
+            ubit = kcode & 1
+            slc = kcode >> 1
+            if slc >= q2:
+                uc = slc % Q; t = slc // Q; ub = t % Q; ua = t // Q
+                ud = mul[add[Q + mul[ub * Q + uc]] * Q + inv[ua]]
+            else:
+                ua = 0; ud = slc % Q; ub = slc // Q; uc = neg[inv[ub]]
+            if hbit:
+                ua, ub, uc, ud = frob[ua], frob[ub], frob[uc], frob[ud]
+            r0 = add[mul[ha * Q + ua] * Q + mul[hb * Q + uc]]
+            r1 = add[mul[ha * Q + ub] * Q + mul[hb * Q + ud]]
+            r2 = add[mul[hc * Q + ua] * Q + mul[hd * Q + uc]]
+            r3 = add[mul[hc * Q + ub] * Q + mul[hd * Q + ud]]
+            rbit = hbit ^ ubit
+            vk = (((r0 * Q + r1) * Q + r2) if r0 else (r1 * Q + r3)) << 1 | rbit
+            images[v] = key_to_id[vk]
+        sys.stdout.buffer.write((" ".join(map(str, images)) + "\n").encode())
 
 if __name__ == '__main__':
     main()

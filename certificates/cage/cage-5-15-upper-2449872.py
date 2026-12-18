@@ -29,6 +29,26 @@ def inv_gen(g):
     a, b, c, d, z = g
     return (d % Q, (-b) % Q, (-c) % Q, a % Q, (-z) % M)
 
+def left(h, u):
+    """The vertex h*u, for a group element h = (a, b, c, d, z) under the same
+    product as step. Left multiplication by h is an automorphism: it maps the
+    edge u ~ u*g to h*u ~ h*u*g. In a bipartite double cover (IS_BIP without
+    IS_UNSYM_BICAY) it also changes side, as h is one step from the identity;
+    in a bi-Cayley graph it keeps the side."""
+    ha, hb, hc, hd, hz = h
+    ua, ub, uc, ud, uz, uside = u
+    q = Q
+    if IS_SEMI and hz == 1:
+        ub = (-ub) % q
+        uc = (-uc) % q
+    ra = (ha * ua + hb * uc) % q
+    rb = (ha * ub + hb * ud) % q
+    rc = (hc * ua + hd * uc) % q
+    rd = (hc * ub + hd * ud) % q
+    rz = (hz ^ uz) if IS_SEMI else ((hz + uz) % M)
+    rside = (uside ^ 1) if (IS_BIP and not IS_UNSYM_BICAY) else uside
+    return (ra, rb, rc, rd, rz, rside)
+
 def encode_sparse6(n, adj):
     out = bytearray(b':')
     if n <= 62:
@@ -93,6 +113,14 @@ def main():
         active = inv_gens if (IS_UNSYM_BICAY and u[5] == 1) else GENS
         adj.append([id_map[step(u, g)] for g in active])
     sys.stdout.buffer.write(encode_sparse6(len(verts), adj))
+    # Automorphisms (the cage checker's format): after the sparse6 line, one
+    # line per generator h other than the identity, giving the image of each
+    # vertex under left multiplication by h
+    for h in GENS:
+        if h == (1, 0, 0, 1, 0):
+            continue
+        images = [id_map[left(h, u)] for u in verts]
+        sys.stdout.buffer.write((" ".join(map(str, images)) + "\n").encode())
 
 if __name__ == '__main__':
     main()
